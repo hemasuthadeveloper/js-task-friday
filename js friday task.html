@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript DOM 50 Tasks</title>
+
+<!-- Default favicon -->
+<link id="favicon" rel="icon" href="https://cdn-icons-png.flaticon.com/512/919/919828.png">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    padding:20px;
+}
+section{
+    border:1px solid #ccc;
+    padding:15px;
+    margin-bottom:20px;
+}
+button{
+    margin:5px 0;
+}
+ol{
+    color:blue;
+    font-weight:bold;
+}
+table, td, th{
+    border:1px solid black;
+    border-collapse:collapse;
+    padding:5px;
+}
+.flex{
+    display:flex;
+    gap:10px;
+}
+.highlight{
+    background:yellow;
+}
+</style>
+</head>
+
+<body onload="welcomeMsg()">
+
+<h1>JavaScript DOM – 50 Practice Programs</h1>
+<hr>
+
+<!-- 1 -->
+ <h1>1.Create a webpage that shows a welcome message when it loads.</h1>
+<section>
+<p id="welcome"></p>
+</section>
+
+<!-- 2 -->
+ <h1>2.Create a button that changes the text color of a paragraph to red.</h1>
+<section>
+<p id="colorPara">Change my color</p>
+<button onclick="changeColor()">Change Color</button>
+</section>
+
+<!-- 3 -->
+ <h1>3.Create an input field and clear its value using a button.</h1>
+<section>
+<input id="clearInput">
+<button onclick="clearValue()">Clear</button>
+</section>
+
+<!-- 4 -->
+ <h1>4.Show the current year using JavaScript.</h1>
+<section>
+<p id="year"></p>
+</section>
+
+<!-- 5 -->
+ <h1>5.Create two paragraphs and hide one of them using JavaScript.</h1>
+<section>
+<p id="p1">Paragraph 1</p>
+<p id="p2">Paragraph 2</p>
+<button onclick="hidePara()">Hide Second</button>
+</section>
+
+<!-- 6 -->
+ <h1>6.Create a button that increases the width of a div.</h1>
+<section>
+<div id="box" style="width:100px;height:50px;background:red"></div>
+<button onclick="increaseWidth()">Increase Width</button>
+</section>
+
+<!-- 7 -->
+ <h1>7.Display the total number of characters typed in a textarea.</h1>
+<section>
+<textarea id="charText" oninput="countChars()"></textarea>
+<p id="charCount"></p>
+</section>
+
+<!-- 8 -->
+ <h1>8.Create a simple form and print form values in the console.</h1>
+<section>
+<form onsubmit="printForm(event)">
+<input id="name">
+<input id="email">
+<button type="submit">Submit</button>
+</form>
+</section>
+
+<!-- 9 -->
+ <h1>9.Change the background color of the body when a checkbox is checked.</h1>
+<section>
+<input type="checkbox" onchange="toggleBg(this)"> Change Background
+</section>
+
+<!-- 10 -->
+ <h1>10.Create a button that changes the text alignment of a paragraph.</h1>
+<section>
+<p id="alignText">Align me</p>
+<button onclick="alignText()">Center</button>
+</section>
+
+<!-- 11 -->
+ <h1>11.Create an ordered list and style it using CSS.</h1>
+<section>
+<ol>
+<li>HTML</li><li>CSS</li><li>JS</li>
+</ol>
+</section>
+
+<!-- 12 -->
+ <h1>12.Display the length of the input value when a button is clicked.</h1>
+<section>
+<input id="lenInput">
+<button onclick="showLength()">Show Length</button>
+<p id="lenResult"></p>
+</section>
+
+<!-- 13 -->
+ <h1>13.Create a password field and display a message when input is empty.</h1>
+<section>
+<input type="password" id="pass">
+<button onclick="checkPass()">Check</button>
+<p id="passMsg"></p>
+</section>
+
+<!-- 14 -->
+ <h1>14.Create a button that enables a disabled input field.</h1>
+<section>
+<input id="disabledInput" disabled>
+<button onclick="enableInput()">Enable</button>
+</section>
+
+<!-- 15 -->
+ <h1>15.Change the font size of multiple elements at the same time.</h1>
+<section>
+<p class="font">Text 1</p>
+<p class="font">Text 2</p>
+<button onclick="changeFont()">Change Font Size</button>
+</section>
+
+<!-- 16 -->
+ <h1>16.Display today’s date in DD-MM-YYYY format.</h1>
+<section>
+<p id="today"></p>
+</section>
+
+<!-- 17 -->
+ <h1>17.Create a button that toggles background color of a div.</h1>
+<section>
+<div id="toggleBox" style="height:50px;width:50px;background:blue"></div>
+<button onclick="toggleColor()">Toggle</button>
+</section>
+
+<!-- 18 -->
+ <h1>18.Create an input field and show its value inside a paragraph.</h1>
+<section>
+<input oninput="showValue(this)">
+<p id="showVal"></p>
+</section>
+
+<!-- 19 -->
+ <h1>19.Create a simple table and add borders using CSS.</h1>
+<section>
+<table>
+<tr><th>A</th><th>B</th></tr>
+<tr><td>1</td><td>2</td></tr>
+</table>
+</section>
+
+<!-- 20 -->
+ <h1>20.Display a message when the mouse leaves a div.</h1>
+<section>
+<div onmouseleave="mouseLeft()" style="background:gray;height:50px"></div>
+<p id="mouseMsg"></p>
+</section>
+
+<!-- 21 -->
+ <h1>21.Create a submit button that shows an alert before submission.</h1>
+<section>
+<button onclick="alertBefore()">Submit</button>
+</section>
+
+<!-- 22 -->
+ <h1>22.Create a paragraph and underline the text using JavaScript.</h1>
+<section>
+<p id="underline">Underline me</p>
+<button onclick="underlineText()">Underline</button>
+</section>
+
+<!-- 23 -->
+ <h1>23.Display the number of words typed in a textarea.</h1>
+<section>
+<textarea id="wordText" oninput="countWords()"></textarea>
+<p id="wordCount"></p>
+</section>
+
+<!-- 24 -->
+ <h1>24.Create a button that hides all paragraphs on the page.</h1>
+<section>
+<button onclick="hideAll()">Hide Paragraphs</button>
+</section>
+
+<!-- 25 -->
+ <h1>25.Display a message when the user presses a key inside an input field.</h1>
+<section>
+<input onkeydown="keyMsg()">
+<p id="key"></p>
+</section>
+
+<!-- 26 -->
+ <h1>26.Validate a form to check minimum length for an input field.</h1>
+<section>
+<input id="minInput">
+<button onclick="validateMin()">Validate</button>
+<p id="minMsg"></p>
+</section>
+
+<!-- 27 -->
+ <h1>27.Create a button that resets all input fields on the page.</h1>
+<section>
+<button onclick="resetInputs()">Reset All</button>
+</section>
+
+<!-- 28 -->
+ <h1>28.Change styles of all buttons using JavaScript.</h1>
+<section>
+<button onclick="styleButtons()">Style Buttons</button>
+</section>
+
+<!-- 29 -->
+ <h1>29.Create a simple dropdown menu and show selected value below it.</h1>
+<section>
+<select onchange="showSelect(this)">
+<option>HTML</option>
+<option>CSS</option>
+<option>JS</option>
+</select>
+<p id="selectVal"></p>
+</section>
+
+<!-- 30 -->
+ <h1>30.Display a message when the user right-clicks on the page.</h1>
+<section oncontextmenu="rightClick(event)">
+Right Click Here
+</section>
+
+<!-- 31 -->
+ <h1>31.Store user age in localStorage and display it on page reload.</h1>
+<section>
+<input id="age">
+<button onclick="saveAge()">Save Age</button>
+<p id="savedAge"></p>
+</section>
+
+<!-- 32 -->
+ <h1>32.Validate input to allow only letters.</h1>
+<section>
+<input oninput="onlyLetters(this)">
+</section>
+
+<!-- 33 -->
+ <h1>33.Create a button that toggles between two images.</h1>
+<section>
+<img id="img" src="girl image 1.png">
+<button onclick="toggleImg()">Toggle Image</button>
+</section>
+
+<!-- 34 -->
+ <h1>34.Create a navigation menu and highlight the clicked item.</h1>
+<section class="flex">
+<p onclick="highlight(this)">Home</p>
+<p onclick="highlight(this)">About</p>
+<p onclick="highlight(this)">Contact</p>
+</section>
+
+<!-- 35 -->
+ <h1>35.Create a textarea and limit maximum characters allowed.</h1>
+<section>
+<textarea maxlength="20"></textarea>
+</section>
+
+<!-- 36 -->
+ <h1>36.Display the sum of two numbers entered by the user.</h1>
+<section>
+<input id="n1">
+<input id="n2">
+<button onclick="sum()">Sum</button>
+<p id="sum"></p>
+</section>
+
+<!-- 37 -->
+ <h1>37.Create a button that changes the page font family.</h1>
+<section>
+<button onclick="changeFontFamily()">Change Font</button>
+</section>
+
+<!-- 38 -->
+ <h1>38.Show an error message if email input is empty.</h1>
+<section>
+<input id="emailCheck">
+<button onclick="emailEmpty()">Check</button>
+<p id="emailErr"></p>
+</section>
+
+<!-- 39 -->
+ <h1>39.Create a button that scrolls the page to the top.</h1>
+<section>
+<button onclick="scrollTopPage()">Scroll Top</button>
+</section>
+
+<!-- 40 -->
+ <h1>40.Display current time and update it every second.</h1>
+<section>
+<p id="time"></p>
+</section>
+
+<!-- 41 -->
+ <h1>41.Create a form and prevent submission if any field is empty.</h1>
+<section>
+<form onsubmit="validateForm(event)">
+<input>
+<input>
+<button>Submit</button>
+</form>
+</section>
+
+<!-- 42 -->
+ <h1>42.Create a button that hides and shows a table.</h1>
+<section>
+<table id="hideTable"><tr><td>Data</td></tr></table>
+<button onclick="toggleTable()">Hide/Show</button>
+</section>
+
+<!-- 43 -->
+ <h1>43.Display a message when the window is resized.</h1>
+<section>
+<p id="resize"></p>
+</section>
+
+<!-- 44 -->
+ <h1>44.Convert user input text to lowercase using JavaScript.</h1>
+<section>
+<input oninput="toLower(this)">
+</section>
+
+<!-- 45 -->
+ <h1>45.Create a button that changes the height of a div.</h1>
+<section>
+<div id="heightBox" style="background:green;height:50px"></div>
+<button onclick="changeHeight()">Change Height</button>
+</section>
+
+<!-- 46 -->
+ <h1>46.Count how many input fields are present on the page.</h1>
+<section>
+<button onclick="countInputs()">Count Inputs</button>
+<p id="inputCount"></p>
+</section>
+
+<!-- 47 -->
+ <h1>47.Display a message when the user selects text on the page.</h1>
+<section onmouseup="textSelected()">
+Select this text
+<p id="selectMsg"></p>
+</section>
+
+<!-- 48 -->
+ <h1>48.Create a simple page layout using CSS Flexbox.</h1>
+<section class="flex">
+<div style="background:red;width:50px">A</div>
+<div style="background:blue;width:50px">B</div>
+</section>
+
+<!-- 49 -->
+ <h1>49.Display a message after successful form validation.</h1>
+<section>
+<button onclick="successMsg()">Validate</button>
+<p id="success"></p>
+</section>
+
+<!-- 50 -->
+ <h1>50.Change the favicon of the webpage dynamically.</h1>
+<section>
+<button onclick="changeFavicon()">Change Favicon</button>
+</section>
+
+<script>
+function welcomeMsg(){
+     welcome.innerText="Welcome to JavaScript!" 
+    }
+function changeColor(){
+     colorPara.style.color="red" 
+    }
+function clearValue(){
+     clearInput.value=""
+     }
+year.innerText="Year: "+new Date().getFullYear()
+function hidePara(){
+     p2.style.display="none" 
+    }
+function increaseWidth(){ 
+    box.style.width="200px" }
+function countChars(){ 
+    charCount.innerText=charText.value.length 
+}
+function printForm(e){
+     e.preventDefault(); console.log(name.value,email.value)
+     }
+function toggleBg(c){ 
+    document.body.style.background=c.checked?"#ddd":"white" 
+}
+function alignText(){
+     alignText.style.textAlign="center"
+     }
+function showLength(){
+     lenResult.innerText=lenInput.value.length
+     }
+function checkPass(){
+     passMsg.innerText=pass.value?"":"Password Empty"
+     }
+function enableInput(){
+    disabledInput.disabled=false 
+}
+function changeFont(){
+     document.querySelectorAll(".font").forEach(e=>e.style.fontSize="20px")
+     }
+today.innerText=new Date().toLocaleDateString("en-GB")
+
+function toggleColor(){
+     toggleBox.style.background=toggleBox.style.background=="blue"?"red":"blue"
+     }
+function showValue(e){ 
+    showVal.innerText=e.value
+ }
+function mouseLeft(){ 
+    mouseMsg.innerText="Mouse left!" 
+}
+function alertBefore(){ 
+    alert("Submitting!")
+ }
+function underlineText(){ 
+    underline.style.textDecoration="underline"
+ }
+function countWords(){
+     wordCount.innerText=wordText.value.split(/\s+/).length
+     }
+function hideAll(){
+     document.querySelectorAll("p").forEach(p=>p.style.display="none") 
+    }
+function keyMsg(){
+     key.innerText="Key Pressed"
+     }
+function validateMin(){
+     minMsg.innerText=minInput.value.length>=5?"Valid":"Too short" 
+    }
+function resetInputs(){
+     document.querySelectorAll("input").forEach(i=>i.value="") 
+    }
+function styleButtons(){
+     document.querySelectorAll("button").forEach(b=>b.style.background="black") 
+    }
+function showSelect(e){ 
+    electVal.innerText=e.value
+ }
+function rightClick(e){
+     e.preventDefault(); alert("Right Click!")
+     }
+function saveAge(){
+     localStorage.setItem("age",age.value); savedAge.innerText=age.value 
+    }
+savedAge.innerText=localStorage.getItem("age")
+
+function onlyLetters(e){ 
+    e.value=e.value.replace(/[^a-zA-Z]/g,"")
+ }
+function toggleImg(){
+     img.src=img.src.includes("100")?"blood bg3.jpg":"craiyon_130714_image 1.png"
+     }
+function highlight(e){ 
+    document.querySelectorAll(".flex p").forEach(p=>p.classList.remove("highlight")); e.classList.add("highlight") 
+}
+function sum(){ 
+    document.getElementById("sum").innerText=Number(n1.value)+Number(n2.value) 
+}
+function changeFontFamily(){
+     document.body.style.fontFamily="Georgia" 
+    }
+function emailEmpty(){ 
+    emailErr.innerText=emailCheck.value?"":"Email Empty"
+ }
+function scrollTopPage(){ 
+    window.scrollTo(0,0) }
+setInterval(()=>time.innerText=new Date().toLocaleTimeString(),1000)
+
+function validateForm(e){
+     e.preventDefault(); alert("Validated!") 
+    }
+function toggleTable(){ 
+    hideTable.style.display=hideTable.style.display=="none"?"table":"none"
+ }
+window.onresize=()=>resize.innerText="Window Resized"
+function toLower(e){ 
+    e.value=e.value.toLowerCase() 
+}
+function changeHeight(){ 
+    heightBox.style.height="100px" }
+function countInputs(){ inputCount.innerText=document.querySelectorAll("input").length 
+
+}
+function textSelected(){
+     selectMsg.innerText="Text Selected" 
+    }
+function successMsg(){ 
+    success.innerText="Form Validated Successfully" 
+}
+function changeFavicon(){ 
+    favicon.href="https://cdn-icons-png.flaticon.com/512/25/25231.png" 
+    }
+</script>
+
+</body>
+</html>
